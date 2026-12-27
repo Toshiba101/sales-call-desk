@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales Call Desk</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Sales Call Desk</h1>
+    <div class="sub" id="who"></div>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button class="tab on" type="button" data-tab="desk" role="tab">Call Desk</button>
+    <button class="tab" type="button" data-tab="setup" role="tab">My company</button>
+    <button class="tab" type="button" data-tab="list" role="tab">My list</button>
+  </nav>
+
+  <div id="t-desk" class="view">
+    <div class="search">
+      <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="Type the company you're calling…" aria-label="Company name">
+      <div id="sug" hidden></div>
+    </div>
+    <div class="recent" id="recent"></div>
+    <div id="out"></div>
+  </div>
+
+  <div id="t-setup" class="view" hidden>
+    <form class="card" id="setupForm">
+      <p class="what">Tell the desk what you sell. Every briefing card is built around it.</p>
+      <label>Your company website<input id="site" class="field" inputmode="url" placeholder="yourcompany.com"></label>
+      <label>Products or services you sell, one per line<textarea id="products" class="field" rows="4" placeholder="Leave empty to take them from the website"></textarea></label>
+      <div class="recent"><button class="primary" id="build" type="submit">Set up my desk</button></div>
+      <div id="setupMsg" role="status"></div>
+      <div class="recent" id="samples"><span class="empty">Or try a fictional company:</span></div>
+    </form>
+    <div class="card" id="seller"></div>
+  </div>
+
+  <div id="t-list" class="view" hidden>
+    <div class="card">
+      <p class="what">Paste your call list from Excel or Google Sheets.</p>
+      <p class="empty">Columns in this order: company, contact, job title, notes, past purchase. It stays in this browser. For live research, only the company names are sent.</p>
+      <textarea id="paste" class="field" rows="5" aria-label="Call list"></textarea>
+      <div class="recent"><button class="primary" id="saveList" type="button">Add to my list</button><button class="chip" id="clearList" type="button">Clear my list</button></div>
+      <div id="listMsg" role="status"></div>
+    </div>
+    <div class="evlist" id="rows"></div>
+  </div>
+  <p class="empty">Built by Mostafa Radwan. Sample companies, people and news are fictional.</p>
+</div>
+<script src="samples.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
